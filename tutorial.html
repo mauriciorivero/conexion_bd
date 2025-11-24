@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Backend Python - Biblioteca</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --text: #333;
+            --bg: #f5f6fa;
+            --code-bg: #282c34;
+            --code-text: #abb2bf;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            box-sizing: border-box;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.5s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: white;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide.prev {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin-bottom: 20px;
+        }
+
+        .code-block {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            width: 80%;
+            max-width: 900px;
+            margin: 20px auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background-color: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .concept-box {
+            background-color: #e8f6f3;
+            border-left: 5px solid #1abc9c;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+            max-width: 800px;
+        }
+
+        .concept-title {
+            font-weight: bold;
+            color: #16a085;
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container" id="slideContainer">
+        <!-- Slide 1: Intro -->
+        <div class="slide active">
+            <h1>Backend con Python y MySQL</h1>
+            <h2>Creando una API para Biblioteca</h2>
+            <p>Bienvenido a este tutorial paso a paso. Aprenderemos a transformar nuestro modelo de datos de JavaScript a Python, conectar a una base de datos MySQL y crear una API básica.</p>
+            <div class="concept-box">
+                <span class="concept-title">Objetivo:</span>
+                Crear un backend que permita consultar e insertar libros en una base de datos MySQL usando Python.
+            </div>
+        </div>
+
+        <!-- Slide 2: Concepto Clases -->
+        <div class="slide">
+            <h1>Concepto: Clases Python vs JS</h1>
+            <p>En JavaScript usamos `class` y `constructor`. En Python es similar, pero usamos `def __init__` y `self`.</p>
+            <div class="concept-box">
+                <span class="concept-title">Python Class:</span>
+                <ul>
+                    <li>`self`: Representa la instancia actual (como `this` en JS).</li>
+                    <li>`__init__`: Es el constructor.</li>
+                    <li>Encapsulamiento: Usamos `_` o `__` para variables privadas/protegidas.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: Libro.py -->
+        <div class="slide">
+            <h1>Paso 1: El Modelo (Libro.py)</h1>
+            <p>Transformamos `Libro.js` a Python. Creamos el archivo `Libro.py`.</p>
+            <div class="code-block">
+<pre>
+class Libro:
+    def __init__(self, title, isbn, author, year, num_pages, available):
+        self._title = title
+        self._isbn = isbn
+        self._author = author
+        self._publication_year = year
+        self._total_num_pages = num_pages
+        self._is_available = available
+
+    @property
+    def title(self):
+        return self._title
+
+    # ... (Getters y Setters usando decoradores @property)
+</pre>
+            </div>
+        </div>
+
+        <!-- Slide 4: Concepto DB -->
+        <div class="slide">
+            <h1>Concepto: Conexión a Base de Datos</h1>
+            <p>Para conectar Python con MySQL necesitamos un "driver" o conector. Usaremos `mysql-connector-python`.</p>
+            <div class="concept-box">
+                <span class="concept-title">Patrón Singleton:</span>
+                Es buena práctica tener una sola instancia de conexión para no saturar la base de datos.
+            </div>
+            <p>Instalación necesaria: <code>pip install mysql-connector-python</code></p>
+        </div>
+
+        <!-- Slide 5: database.py -->
+        <div class="slide">
+            <h1>Paso 2: La Conexión (database.py)</h1>
+            <p>Creamos una clase para manejar la conexión.</p>
+            <div class="code-block">
+<pre>
+import mysql.connector
+
+class Database:
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super(Database, cls).__new__(cls)
+            cls._instance.connection = None
+        return cls._instance
+
+    def connect(self):
+        self.connection = mysql.connector.connect(
+            host='localhost',
+            user='root',
+            password='',
+            database='biblioteca'
+        )
+</pre>
+            </div>
+        </div>
+
+        <!-- Slide 6: Concepto Service -->
+        <div class="slide">
+            <h1>Concepto: Capa de Servicio</h1>
+            <p>No es bueno mezclar la lógica de base de datos con la lógica de la API. Creamos un "Servicio" que se encargue de hablar con la BD.</p>
+            <div class="concept-box">
+                <span class="concept-title">Responsabilidad:</span>
+                El servicio recibe datos, los valida si es necesario, y llama a la base de datos.
+            </div>
+        </div>
+
+        <!-- Slide 7: LibroService.py -->
+        <div class="slide">
+            <h1>Paso 3: El Servicio (LibroService.py)</h1>
+            <p>Este archivo usará `Database` y `Libro`.</p>
+            <div class="code-block">
+<pre>
+from .database import Database
+from .Libro import Libro
+
+class LibroService:
+    def __init__(self):
+        self.db = Database()
+
+    def get_all_libros(self):
+        conn = self.db.get_connection()
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("SELECT * FROM Libro")
+        # ... Convertir resultados a objetos Libro
+</pre>
+            </div>
+        </div>
+
+        <!-- Slide 8: Concepto API -->
+        <div class="slide">
+            <h1>Concepto: API y Flask</h1>
+            <p>Una API permite que el frontend (o navegador) hable con el backend. Usaremos `Flask`, un framework ligero ("micro-framework") para Python.</p>
+            <div class="concept-box">
+                <span class="concept-title">Endpoint:</span>
+                Una URL (ej: /libros) que responde con datos (JSON).
+            </div>
+            <p>Instalación: <code>pip install flask</code></p>
+        </div>
+
+        <!-- Slide 9: app.py -->
+        <div class="slide">
+            <h1>Paso 4: La Aplicación (app.py)</h1>
+            <p>El punto de entrada de nuestra aplicación.</p>
+            <div class="code-block">
+<pre>
+from flask import Flask, jsonify
+from .LibroService import LibroService
+
+app = Flask(__name__)
+service = LibroService()
+
+@app.route('/libros', methods=['GET'])
+def get_libros():
+    libros = service.get_all_libros()
+    return jsonify([l.__dict__ for l in libros]) # Simplificado
+
+if __name__ == '__main__':
+    app.run(debug=True)
+</pre>
+            </div>
+        </div>
+
+        <!-- Slide 10: Verificación -->
+        <div class="slide">
+            <h1>Verificación</h1>
+            <p>Para probar que todo funciona:</p>
+            <ol style="text-align: left; max-width: 600px;">
+                <li>Asegúrate de tener MySQL corriendo y la BD creada.</li>
+                <li>Ejecuta: <code>python -m model.app</code> (desde la carpeta padre)</li>
+                <li>Abre tu navegador en: <code>http://localhost:5000/libros</code></li>
+            </ol>
+            <div class="concept-box">
+                <span class="concept-title">Resultado:</span>
+                Deberías ver un JSON con la lista de libros de tu base de datos.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="progress" id="progressBar"></div>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)" disabled>Anterior</button>
+        <span id="slideCounter">1 / 10</span>
+        <button id="nextBtn" onclick="changeSlide(1)">Siguiente</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+
+        function updateControls() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+            slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+            
+            const progress = ((currentSlide + 1) / slides.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            slides[currentSlide].classList.add(direction > 0 ? 'prev' : ''); // Add prev class if moving forward to hide to left? No.
+            
+            // Reset classes for animation logic
+            slides.forEach(s => {
+                s.classList.remove('prev'); 
+                s.classList.remove('active');
+            });
+
+            currentSlide += direction;
+
+            // Simple active toggle for now to ensure visibility
+            slides[currentSlide].classList.add('active');
+            
+            // Re-apply prev class to previous slides for correct positioning if we wanted complex transitions
+            // But for simple opacity/transform:
+            for(let i=0; i<currentSlide; i++) {
+                slides[i].classList.add('prev');
+            }
+
+            updateControls();
+        }
+
+        // Initialize
+        updateControls();
+    </script>
+</body>
+</html>
